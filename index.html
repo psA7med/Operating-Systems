@@ -312,7 +312,7 @@
       .quick-links-grid > .nav-tab:last-child:nth-child(odd) { grid-column: auto; }
     }
     @media (min-width: 1180px) {
-      .quick-links-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .quick-links-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
     }
 
     .nav-tab {
@@ -1696,10 +1696,17 @@
     <nav class="quick-links-wrap" aria-label="Primary Navigation">
       <div class="quick-links-label">
         <span>QUICK NAVIGATION • التصفح السريع</span>
-        <span class="font-meta">6 OS EDITION SECTIONS</span>
+        <span class="font-meta">7 OS EDITION SECTIONS</span>
       </div>
       <div class="quick-links-grid" id="main-nav">
-        <button class="nav-tab active" data-view="ch1">
+        <button class="nav-tab active" data-view="roadmap">
+          <div>
+            <span class="tab-title">خريطة المذاكرة</span>
+            <span class="tab-sub">00 • STUDY ROADMAP</span>
+          </div>
+          <span class="tab-arrow">↗</span>
+        </button>
+        <button class="nav-tab" data-view="ch1">
           <div>
             <span class="tab-title">الشابتر الأول</span>
             <span class="tab-sub">CH 01 • SLIDES 1.1–1.42</span>
@@ -1764,7 +1771,7 @@
       answers: {},
       duaCount: 0,
       theme: "light",
-      view: "ch1",
+      view: "roadmap",
       bankFilter: { ch: "ALL", type: "ALL", diff: "ALL", query: "" },
       labs: {
         compLayer: "os",
@@ -3521,7 +3528,6 @@
         <div class="workspace with-sidebar">
           ${sidebarHtml}
           <div class="reading-column">
-            ${chNum === 1 ? buildOsStudyRoadmap() : ""}
             <div class="chapter-banner">
               <div class="chapter-banner-meta">${chInfo.labelEn} • ${escapeHtml(chInfo.scope)}</div>
               <h2>${escapeHtml(chInfo.titleEn)}</h2>
@@ -3530,6 +3536,21 @@
             </div>
             ${sectionsHtml}
             ${pagerHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRoadmapView() {
+      return `
+        <div class="workspace">
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">OPERATING SYSTEMS • STUDY SEQUENCE</div>
+              <h2>خريطة المذاكرة</h2>
+              <div class="banner-ar">مسارك المقترح من الشابتر الأول حتى بنك الأسئلة النهائي.</div>
+            </div>
+            ${buildOsStudyRoadmap()}
           </div>
         </div>
       `;
@@ -3958,7 +3979,8 @@
       syncPageJumpControls();
       const root = document.getElementById("app-root");
       if (!root) return;
-      if (userState.view === "ch1") root.innerHTML = renderChapterView(1);
+      if (userState.view === "roadmap") root.innerHTML = renderRoadmapView();
+      else if (userState.view === "ch1") root.innerHTML = renderChapterView(1);
       else if (userState.view === "ch3") root.innerHTML = renderChapterView(3);
       else if (userState.view === "ch5") root.innerHTML = renderChapterView(5);
       else if (userState.view === "bank") root.innerHTML = renderExamBankView();
