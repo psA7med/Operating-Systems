@@ -1158,34 +1158,36 @@
       display: inline-block;
       margin-inline-start: 8px;
     }
-    .page-jump {
+    .vp-back-top {
       position: fixed;
-      z-index: 80;
-      border: 1.5px solid var(--ink);
+      bottom: 20px;
+      left: 16px;
+      z-index: 940;
+      appearance: none;
+      width: 42px;
+      height: 42px;
+      border: 2px solid var(--ink);
       background: var(--paper);
       color: var(--ink);
       font-family: var(--font-meta);
+      font-size: 1.15rem;
       font-weight: 700;
-      box-shadow: 3px 3px 0 var(--ink-12);
       cursor: pointer;
-      transition: opacity 0.18s ease, transform 0.18s ease, background 0.18s ease;
-    }
-    .page-jump:hover { background: var(--secondary-25); transform: translateY(-2px); }
-    .page-jump-top {
-      top: 18px;
-      right: 18px;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: flex;
+      box-shadow: 3px 3px 0 var(--ink-12);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       opacity: 0;
+      transform: translateY(10px);
       pointer-events: none;
-      font-size: 1.05rem;
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.14s ease;
     }
-    .page-jump-top.is-visible { opacity: 1; pointer-events: auto; }
-    .page-jump-next { display: none; }
+    .vp-back-top.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .vp-back-top:hover { background: var(--primary); color: var(--paper); }
 
     /* STUDY SEQUENCE — INSPIRED BY THE REFERENCE ROADMAP, OS-SPECIFIC CONTENT */
     .wt-journey {
@@ -1749,7 +1751,7 @@
       OPERATING SYSTEMS EDITION • <strong>BUILT BY AHMED ALI</strong> • CH 1 (1.1–1.42) • CH 3 (3.1–3.42) • CH 5 (1.167–1.199) • 10 INTERACTIVE OS LABS • 101 BANK Qs (55 OFFICIAL + 46 CH 5 STUDY Qs)
     </footer>
 
-    <button type="button" class="page-jump page-jump-top" id="page-jump-top" onclick="scrollToTop()" aria-label="العودة لأعلى الصفحة">
+    <button type="button" class="vp-back-top" id="page-jump-top" onclick="scrollToTop()" aria-label="العودة لأعلى الصفحة">
       ↑
     </button>
 
@@ -3279,12 +3281,6 @@
 
     window.scrollToTop = function() {
       window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    window.goToNextChapter = function() {
-      const current = userState.view;
-      const nextMap = { ch1: "ch3", ch3: "ch5", ch5: "bank", bank: "ch1", radar: "ch1", credits: "ch1" };
-      setView(nextMap[current] || "ch1");
     };
 
     function syncPageJumpControls() {
