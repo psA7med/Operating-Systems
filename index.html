@@ -629,11 +629,56 @@
     .micro-ar-body {
       width: 100%;
       font-family: var(--font-ar);
-      font-size: 1rem;
-      line-height: 1.82;
+      font-size: 1.05rem;
+      line-height: 1.95;
       color: var(--ink);
-      overflow-wrap: break-word;
+      overflow-wrap: anywhere;
+      unicode-bidi: plaintext;
+      text-wrap: pretty;
     }
+    .micro-ar-body bdi[dir="ltr"], .lab-readout bdi[dir="ltr"] {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 0.94em;
+      line-height: 1.45;
+      white-space: normal;
+      vertical-align: baseline;
+    }
+    .concept-diagram-scroll {
+      width: 100%;
+      margin: 0 0 var(--sp-3);
+      padding: var(--sp-2);
+      border: 1px solid var(--ink-20);
+      background: var(--secondary-25);
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      direction: ltr;
+      scrollbar-color: var(--primary) var(--secondary-25);
+    }
+    .concept-diagram-caption {
+      margin: 0 0 8px;
+      font-family: var(--font-ar);
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink-72);
+      direction: rtl;
+      text-align: right;
+    }
+    @media (max-width: 640px) {
+      .concept-diagram-caption::after { content: " • اسحب أفقيًا لرؤية الرسم كاملًا"; color: var(--primary); font-size: 0.82rem; }
+    }
+    .concept-diagram { display: block; width: 100%; min-width: 560px; height: auto; }
+    .concept-diagram text { font-family: var(--font-meta), sans-serif; font-weight: 700; }
+    .concept-diagram .concept-box { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+    .concept-diagram .concept-primary { fill: var(--primary); stroke: var(--ink); stroke-width: 2; }
+    .concept-diagram .concept-secondary { fill: var(--secondary); stroke: var(--ink); stroke-width: 2; }
+    .concept-diagram .concept-accent { fill: var(--accent); stroke: var(--ink); stroke-width: 2; }
+    .concept-diagram .concept-label { fill: var(--ink); font-size: 16px; }
+    .concept-diagram .concept-light { fill: var(--paper); font-size: 16px; }
+    .concept-diagram .concept-line { fill: none; stroke: var(--ink); stroke-width: 2.5; marker-end: url(#concept-arrow); }
     .micro-ar-body ul, .micro-ar-body ol {
       margin: 0;
       padding-inline-start: 22px;
@@ -1667,6 +1712,63 @@
       display: inline-block;
     }
 
+    /* Responsive readability pass: prevent tiny diagrams, mixed-script collisions and tangled filters. */
+    .lab-stage { overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; direction: ltr; }
+    .lab-stage > svg { min-width: 560px; }
+    .filter-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); margin-bottom: var(--sp-3); }
+    .filter-group { min-width: 0; padding: 10px; border: 1px solid var(--ink-20); background: var(--secondary-25); }
+    .filter-group-title { display: block; margin: 0 0 8px; font-family: var(--font-meta); font-size: 0.78rem; font-weight: 700; color: var(--ink-72); direction: ltr; text-align: left; letter-spacing: 0.04em; }
+    .filter-group-options { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-group .filter-chip { max-width: 100%; min-height: 38px; white-space: normal; text-align: center; line-height: 1.35; }
+    .filter-panel .filter-summary { display: block; margin-top: 8px; font-size: 0.77rem; direction: ltr; text-align: left; }
+    .wt-journey { gap: 12px; max-width: 820px; }
+    .wt-journey .wt-road-seg { display: none; }
+    .wt-station-row { width: 100%; display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 10px; align-items: stretch; position: relative; }
+    .wt-station-row.side-right, .wt-station-row.side-left { justify-content: initial; padding: 0; }
+    .wt-station-row + .wt-station-row::before { content: ""; position: absolute; inset-inline-start: 23px; top: -12px; height: 12px; border-inline-start: 3px dashed var(--secondary); }
+    .wt-station-row .wt-badge { width: 44px; height: 44px; align-self: start; }
+    .wt-station-row .wt-card { width: 100%; max-width: none; min-height: 100%; padding: 13px 14px; gap: 0; }
+    .wt-station-row .wt-card > .wt-badge { display: none; }
+    .wt-station-row .wt-card-body { gap: 5px; }
+    .wt-card-title { font-size: 1.08rem; line-height: 1.55; }
+    .wt-card-meta { font-size: 0.82rem; }
+    .wt-card-sub { font-size: 0.98rem; line-height: 1.7; }
+    .wt-card-go { font-size: 0.9rem; }
+    .vp-pager-btn { min-height: 64px; }
+    @media (min-width: 760px) { .filter-groups { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+    @media (max-width: 640px) {
+      .gazette-shell { padding: 10px; }
+      .micro-unit-title { font-size: 1.06rem; line-height: 1.5; }
+      .micro-en { padding: 14px; }
+      .micro-en-text { font-size: 1.02rem; line-height: 1.75; }
+      .micro-ar { padding: 15px; }
+      .micro-ar-body { font-size: 1.08rem; line-height: 2; }
+      .micro-ar-body li { margin-bottom: 11px; }
+      .lab-stage { padding: 8px; }
+      .lab-stage > svg { min-width: 560px; }
+      .lab-stage::after {
+        content: "اسحب الرسم أفقيًا لرؤية باقي التفاصيل";
+        display: block;
+        padding-top: 6px;
+        color: var(--ink-72);
+        font-family: var(--font-ar);
+        font-size: 0.78rem;
+        text-align: right;
+        direction: rtl;
+      }
+      .lab-readout { font-size: 1.02rem; line-height: 1.85; padding: 14px; }
+      .lab-title { font-size: 0.86rem; line-height: 1.5; }
+      .lab-metrics-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .filter-panel { padding: 10px; }
+      .filter-group { padding: 9px; }
+      .filter-group-options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .filter-group-options .filter-chip { width: 100%; padding: 8px 6px; font-size: 0.82rem; }
+      .filter-group-options .filter-chip:only-child { grid-column: 1 / -1; }
+      .search-input { min-height: 48px; font-size: 1rem; }
+      .wt-journey { padding-inline: 2px; }
+      .wt-heading { font-size: 1.55rem; }
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1685,7 +1787,7 @@
     <!-- CLASSIC BROADSHEET MASTHEAD — HERO IMAGE + TRANSPARENT TEXT OVERLAY -->
     <header class="masthead" aria-label="Operating Systems Hero">
       <div class="masthead-bg" aria-hidden="true">
-        <img class="masthead-bg-img" src="Gemini_Generated_Image_o985uwo985uwo985 (4).webp" alt="قسم OS GAZETTE: Operating Systems" loading="eager" decoding="async" />
+        <img class="masthead-bg-img" src="os-hero.webp" alt="رسم توضيحي لقطتين بأسلوب قصاصات ملونة" loading="eager" decoding="async" />
       </div>
       <div class="masthead-overlay">
         <h1 class="masthead-title">Operating Systems</h1>
@@ -3311,56 +3413,96 @@
 
     function buildOsStudyRoadmap() {
       const stations = [
-        { num: "01", view: "ch1", title: "المحاضرة الأولى — مقدمة نظام التشغيل", meta: "CHAPTER 1 • 28 Qs", sub: "تعريف OS ومكونات الجهاز والـ Interrupt والـ Storage والـ Security." },
-        { num: "02", view: "ch3", title: "المحاضرة الثالثة — العمليات والتواصل", meta: "CHAPTER 3 • 27 Qs", sub: "Process states, PCB, Scheduling, IPC, RPC, Sockets والـ Shared Memory." },
-        { num: "03", view: "ch5", title: "المحاضرة الخامسة — جدولة المعالج", meta: "CHAPTER 5 • 46 STUDY Qs", sub: "FCFS وSJF وPriority وRR وMLQ وMLFQ والجدولة متعددة المعالجات." },
-        { num: "04", view: "bank", title: "بنك الأسئلة والمراجعة النهائية", meta: "101 BANK Qs", sub: "55 سؤال رسمي + 46 سؤال دراسة للفصل الخامس." }
+        { num: "01", view: "ch1", title: "المحاضرة الأولى — مقدمة نظام التشغيل", meta: "CHAPTER 1 • 28 QUESTIONS", sub: "مكونات الكمبيوتر، دور نظام التشغيل، الذاكرة، الإدخال والإخراج، والحماية." },
+        { num: "02", view: "ch3", title: "المحاضرة الثالثة — العمليات والتواصل", meta: "CHAPTER 3 • 27 QUESTIONS", sub: "حالات العملية، الجدولة، إنشاء العمليات، والتواصل بين العمليات." },
+        { num: "03", view: "ch5", title: "المحاضرة الخامسة — جدولة المعالج", meta: "CHAPTER 5 • 46 STUDY QUESTIONS", sub: "FCFS وSJF وPriority وRound Robin وMLQ وMLFQ." },
+        { num: "04", view: "bank", title: "بنك الأسئلة والمراجعة", meta: "101 QUESTIONS", sub: "راجع أسئلة الشابتر الرسمية وأسئلة الدراسة، مع الفلاتر والتصحيح الفوري." }
       ];
-
-      function curveSvg(fromSide, toSide) {
-        const x1 = fromSide === "right" ? 460 : fromSide === "left" ? 140 : 300;
-        const x2 = toSide === "right" ? 460 : toSide === "left" ? 140 : 300;
-        const d = `M ${x1} 0 C ${x1} 45, ${x2} 45, ${x2} 90`;
-        return `<svg class="wt-road-seg" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true">
-          <path d="${d}" fill="none" stroke="var(--ink-20)" stroke-width="18" stroke-linecap="round"/>
-          <path d="${d}" fill="none" stroke="var(--secondary)" stroke-width="13" stroke-linecap="round"/>
-          <path d="${d}" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-dasharray="7 7" stroke-linecap="round"/>
-        </svg>`;
-      }
-
-      let html = `<div class="wt-journey">
-        <div class="wt-header">
-          <div class="wt-kicker">STUDY SEQUENCE • PREREQUISITE-ORDERED PATH</div>
-          <h3 class="wt-heading">Operating Systems Study Roadmap</h3>
+      return `<div class="wt-journey">
+        <button type="button" class="wt-start-btn" onclick="switchView('ch1')">ابدأ المذاكرة • الشابتر الأول ←</button>
+        <div class="wt-station-list">
+          ${stations.map(st => `<div class="wt-station-row">
+            <span class="wt-badge" aria-hidden="true">${st.num}</span>
+            <button type="button" class="wt-card ${st.view === "bank" ? "is-bank" : ""}" onclick="switchView('${st.view}')">
+              <span class="wt-card-body">
+                <span class="wt-card-title">${escapeHtml(st.title)}</span>
+                <span class="wt-card-meta">${escapeHtml(st.meta)}</span>
+                <span class="wt-card-sub">${escapeHtml(st.sub)}</span>
+                <span class="wt-card-go">افتح القسم ←</span>
+              </span>
+            </button>
+          </div>`).join("")}
         </div>
-        <button type="button" class="wt-start-btn" onclick="setView('ch1')">START • CHAPTER 1 ↗</button>`;
-
-      let prevSide = "center";
-      stations.forEach((st, idx) => {
-        const side = idx % 2 === 0 ? "right" : "left";
-        html += curveSvg(prevSide, side);
-        html += `<div class="wt-station-row side-${side}">
-          <button type="button" class="wt-card ${st.view === "bank" ? "is-bank" : ""}" onclick="setView('${st.view}')">
-            <span class="wt-badge">${st.num}</span>
-            <span class="wt-card-body">
-              <span class="wt-card-title">${escapeHtml(st.title)}</span>
-              <span class="wt-card-meta">${escapeHtml(st.meta)}</span>
-              <span class="wt-card-sub">${escapeHtml(st.sub)}</span>
-              <span class="wt-card-go">افتح المحطة الآن ↗</span>
-            </span>
-          </button>
-        </div>`;
-        prevSide = side;
-      });
-
-      html += curveSvg(prevSide, "center");
-      html += `</div>`;
-      return html;
+      </div>`;
     }
 
-    /* =========================================================================
-       CHAPTER VIEW (CHAPTERS 1, 3 & 5)
-       ========================================================================= */
+    function isolateEnglishRuns(html) {
+      const template = document.createElement("template");
+      template.innerHTML = html;
+      const walker = document.createTreeWalker(template.content, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      const latinRun = /[A-Za-z][A-Za-z0-9+./:_-]*(?:[ \t]+[A-Za-z][A-Za-z0-9+./:_-]*)*/g;
+      nodes.forEach(node => {
+        if (!node.nodeValue || !/[A-Za-z]/.test(node.nodeValue)) return;
+        if (node.parentElement && node.parentElement.closest("code,pre,bdi,[dir='ltr']")) return;
+        const text = node.nodeValue;
+        const matches = Array.from(text.matchAll(latinRun));
+        if (!matches.length) return;
+        const frag = document.createDocumentFragment();
+        let last = 0;
+        matches.forEach(m => {
+          if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+          const bdi = document.createElement("bdi");
+          bdi.setAttribute("dir", "ltr");
+          bdi.textContent = m[0];
+          frag.appendChild(bdi);
+          last = m.index + m[0].length;
+        });
+        if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        node.replaceWith(frag);
+      });
+      return template.innerHTML;
+    }
+
+    function renderConceptDiagram(sectionId, unit) {
+      const key = sectionId + "|" + unit.slide;
+      const title = "رسم توضيحي مبسط • " + unit.miniTitle;
+      const arrowId = "arrow-" + sectionId.replace(/[^0-9]/g, "") + "-" + unit.slide.replace(/[^A-Za-z0-9]/g, "");
+      const defs = `<defs><marker id="${arrowId}" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="var(--ink)"/></marker></defs>`;
+      const line = (x1,y1,x2,y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#${arrowId})"/>`;
+      const box = (x,y,w,h,label,cls="concept-box",size=17) => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/><text class="${cls === "concept-primary" ? "concept-light" : "concept-label"}" x="${x+w/2}" y="${y+h/2+size*.34}" text-anchor="middle" font-size="${size}">${label}</text>`;
+      let view = "0 0 720 220", body = "";
+      if (key === "1.1|CH 01 • SLIDES 1.3–1.6") {
+        body = box(90,16,540,36,"Users","concept-secondary") + line(360,54,360,68) + box(90,72,540,36,"Application Programs","concept-box") + line(360,110,360,124) + box(90,128,540,36,"Operating System","concept-primary") + line(360,166,360,180) + box(90,184,540,30,"Computer Hardware","concept-secondary",15);
+      } else if (key === "1.2|CH 01 • SLIDES 1.10–1.11") {
+        body = box(44,20,170,50,"CPU","concept-primary") + box(275,20,170,50,"Device Controller","concept-secondary",15) + box(506,20,170,50,"Device Controller","concept-secondary",15) + line(129,72,129,100) + line(360,72,360,100) + line(591,72,591,100) + `<line x1="75" y1="112" x2="645" y2="112" stroke="var(--primary)" stroke-width="9"/><text class="concept-label" x="360" y="104" text-anchor="middle" font-size="14">Common Bus</text>` + line(360,120,360,145) + box(190,152,340,52,"Shared Main Memory","concept-accent",18);
+      } else if (key === "1.4|CH 01 • SLIDES 1.29–1.30") {
+        body = box(28,78,142,58,"User Mode","concept-secondary",15) + box(210,78,142,58,"System Call / Trap","concept-box",14) + box(392,78,142,58,"Kernel Mode","concept-primary",15) + box(574,78,118,58,"Return","concept-accent",15) + line(172,107,206,107) + line(354,107,388,107) + line(536,107,570,107) + `<text class="concept-label" x="340" y="174" text-anchor="middle" font-size="15">Timer interrupt can return control to the OS • privileged work stays in Kernel Mode</text>`;
+      } else if (key === "3.1|CH 03 • SLIDES 3.2–3.4") {
+        body = box(230,12,260,36,"Stack • Local variables","concept-secondary",15) + box(230,52,260,26,"Free space","concept-box",14) + box(230,82,260,40,"Heap • Dynamic memory","concept-accent",15) + box(230,124,260,34,"Data • Global variables","concept-secondary",14) + box(230,160,260,42,"Text • Program code","concept-primary",15) + `<text class="concept-label" x="525" y="36" font-size="13">High address</text><text class="concept-label" x="525" y="198" font-size="13">Low address</text>`;
+      } else if (key === "3.1|CH 03 • SLIDES 3.5–3.6") {
+        body = box(20,82,112,54,"New","concept-secondary") + box(164,82,112,54,"Ready","concept-accent") + box(308,82,112,54,"Running","concept-primary") + box(454,22,112,54,"Waiting","concept-secondary") + box(588,140,112,54,"Terminated","concept-box",14) + line(134,109,160,109) + line(278,109,304,109) + line(410,92,450,62) + line(454,68,276,88) + line(410,120,584,158);
+      } else if (key === "3.2|CH 03 • SLIDES 3.11–3.13") {
+        view = "0 0 720 300";
+        body = box(22,42,150,48,"Job Pool","concept-secondary",15) + box(220,42,160,48,"Long-term Scheduler","concept-box",14) + box(425,42,150,48,"Ready Queue","concept-accent",15) + box(600,42,105,48,"CPU","concept-primary",15) + line(174,66,216,66) + line(382,66,421,66) + line(577,66,596,66) + box(425,104,150,42,"Device Queue","concept-secondary",14) + line(650,92,575,122) + `<text class="concept-label" x="360" y="178" text-anchor="middle" font-size="14">When a running process leaves the CPU, it may:</text>` + ["Finish → Exit","Request I/O → Wait","Time slice → Ready","Fork + wait"].map((label,i) => `<rect x="${8+i*179}" y="198" width="166" height="50" rx="4" class="${i===0?'concept-primary':'concept-box'}"/><text class="${i===0?'concept-light':'concept-label'}" x="${91+i*179}" y="228" text-anchor="middle" font-size="13">${label}</text>`).join("") + `<text class="concept-label" x="360" y="278" text-anchor="middle" font-size="13">I/O completion, timer interrupt, or child completion can return a process to Ready</text>`;
+      } else if (key === "3.2|CH 03 • SLIDES 3.10 & 3.17") {
+        body = box(24,78,140,58,"CPU • P₀","concept-primary") + box(214,78,150,58,"PCB₀\nSave state","concept-secondary",14) + box(410,78,150,58,"PCB₁\nLoad state","concept-secondary",14) + box(602,78,94,58,"CPU • P₁","concept-accent",14) + line(166,107,210,107) + line(366,107,406,107) + line(562,107,598,107) + `<text class="concept-label" x="360" y="175" text-anchor="middle" font-size="15">Context switch = overhead time (no useful process work)</text>`;
+      } else if (key === "3.3|CH 03 • SLIDES 3.18–3.21") {
+        body = box(275,16,170,42,"Parent Process","concept-primary",15) + line(360,60,205,96) + line(360,60,515,96) + box(100,104,210,44,"Child Process A","concept-secondary",15) + box(410,104,210,44,"Child Process B","concept-secondary",15) + line(205,150,155,178) + line(205,150,255,178) + box(80,178,150,32,"Child","concept-box",14) + box(180,178,150,32,"Child","concept-box",14);
+      } else if (key === "3.3|CH 03 • SLIDES 3.23–3.25") {
+        body = `<text class="concept-label" x="180" y="28" text-anchor="middle" font-size="18">Shared Memory</text>` + box(30,66,120,60,"Process A","concept-secondary") + box(165,66,150,60,"Shared Region","concept-accent",15) + box(330,66,120,60,"Process B","concept-secondary") + line(152,96,161,96) + line(318,96,326,96) + `<text class="concept-label" x="540" y="28" text-anchor="middle" font-size="18">Message Passing</text>` + box(470,66,95,60,"Process A","concept-box",14) + box(580,66,100,60,"Kernel","concept-primary",14) + line(566,96,576,96) + `<text class="concept-label" x="575" y="154" text-anchor="middle" font-size="14">send / receive</text>` + `<text class="concept-label" x="360" y="196" text-anchor="middle" font-size="15">Shared memory: direct data access • Message passing: messages go through the OS</text>`;
+      } else if (key === "5.4|CH 05 • SLIDES 1.189–1.190") {
+        view = "0 0 720 270";
+        body = `<text class="concept-label" x="360" y="24" text-anchor="middle" font-size="17">Separate queues • a scheduling rule decides who receives the CPU</text>` + box(35,42,275,54,"FOREGROUND • INTERACTIVE","concept-primary",14) + box(410,42,275,54,"BACKGROUND • BATCH","concept-secondary",14) + `<text class="concept-label" x="172" y="82" text-anchor="middle" font-size="13">RR • small quantum</text><text class="concept-label" x="547" y="82" text-anchor="middle" font-size="13">FCFS • large quantum</text>` + `<text class="concept-label" x="360" y="120" text-anchor="middle" font-size="14">Time-slice policy: 80% foreground / 20% background</text><rect x="60" y="132" width="480" height="34" class="concept-accent"/><rect x="540" y="132" width="120" height="34" class="concept-secondary"/><text class="concept-label" x="300" y="155" text-anchor="middle" font-size="14">FOREGROUND 80%</text><text class="concept-label" x="600" y="155" text-anchor="middle" font-size="13">BG 20%</text><text class="concept-label" x="360" y="191" text-anchor="middle" font-size="14">Five queue levels • quantum increases from level to level</text>` + ["small q","larger q","larger q","large q","FCFS"].map((label,i) => `<rect x="${55+i*123}" y="202" width="110" height="27" class="${i===4?'concept-primary':'concept-box'}"/><text class="${i===4?'concept-light':'concept-label'}" x="${110+i*123}" y="221" text-anchor="middle" font-size="12">Q${i+1} • ${label}</text>`).join("") + `<text class="concept-label" x="360" y="252" text-anchor="middle" font-size="13">Fixed priority serves foreground first • background may starve</text>`;
+      } else if (key === "5.4|CH 05 • SLIDES 1.191–1.193") {
+        body = `<text class="concept-label" x="360" y="20" text-anchor="middle" font-size="17">Multilevel Feedback Queue • process may move between queues</text>` + box(74,42,572,40,"Q0 • RR • quantum = 8 ms","concept-primary",15) + line(360,83,360,97) + box(74,102,572,40,"Q1 • RR • quantum = 16 ms","concept-secondary",15) + line(360,143,360,157) + box(74,162,572,40,"Q2 • FCFS","concept-accent",15) + `<path d="M665 180 C700 180 700 62 654 62" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#${arrowId})"/><text class="concept-label" x="360" y="218" text-anchor="middle" font-size="14">Aging can promote a long-waiting process to a higher queue</text>`;
+      } else if (key === "5.1|CH 05 • SLIDES 1.167–1.169") {
+        body = box(54,75,180,64,"CPU Burst","concept-primary") + line(236,107,278,107) + box(284,75,150,64,"I/O Burst","concept-secondary") + line(436,107,478,107) + box(484,75,180,64,"CPU Burst","concept-primary") + `<path d="M570 146 C570 200 142 200 142 146" fill="none" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#${arrowId})"/><text class="concept-label" x="360" y="202" text-anchor="middle" font-size="14">The CPU / I-O cycle repeats until the process finishes</text>`;
+      } else return "";
+      return `<figure class="concept-diagram-scroll" role="group" aria-label="${escapeHtml(title)}"><figcaption class="concept-diagram-caption">رسم يوضّح الفكرة</figcaption><svg class="concept-diagram" viewBox="${view}" role="img" aria-label="${escapeHtml(title)}">${defs}${body}</svg></figure>`;
+    }
+
     function renderChapterView(chNum) {
       const chInfo = APP_DATA.chapters.find(c => c.num === chNum);
       const secs = APP_DATA.sections.filter(s => s.ch === chNum);
@@ -3429,9 +3571,10 @@
               <div class="micro-en-label">CONCISE EXAM-KEY SUMMARY (ENGLISH)</div>
               <p class="micro-en-text">${escapeHtml(u.en)}</p>
             </div>
+            ${renderConceptDiagram(s.id, u)}
             <div class="micro-ar">
-              <div class="micro-ar-label">الشرح التفصيلي بالمصري • خطوة بخطوة</div>
-              <div class="micro-ar-body">${u.ar}</div>
+              <div class="micro-ar-label">الشرح بالمصري • خطوة بخطوة</div>
+              <div class="micro-ar-body">${isolateEnglishRuns(u.ar)}</div>
             </div>
             ${u.basmaga ? `
               <div class="micro-basmaga">
@@ -3519,8 +3662,8 @@
       const pager = pagerMap[chNum];
       const pagerHtml = `
         <div class="vp-pager">
-          ${pager.prev ? `<button type="button" class="vp-pager-btn" onclick="setView('${pager.prev.view}')"><span><span class="vp-pager-label">${pager.prev.label}</span><span class="vp-pager-title">${pager.prev.title}</span></span><span class="vp-pager-arrow">→</span></button>` : `<div></div>`}
-          ${pager.next ? `<button type="button" class="vp-pager-btn next" onclick="setView('${pager.next.view}')"><span><span class="vp-pager-label">${pager.next.label}</span><span class="vp-pager-title">${pager.next.title}</span></span><span class="vp-pager-arrow">←</span></button>` : ""}
+          ${pager.prev ? `<button type="button" class="vp-pager-btn" onclick="switchView('${pager.prev.view}')"><span><span class="vp-pager-label">${pager.prev.label}</span><span class="vp-pager-title">${pager.prev.title}</span></span><span class="vp-pager-arrow">→</span></button>` : `<div></div>`}
+          ${pager.next ? `<button type="button" class="vp-pager-btn next" onclick="switchView('${pager.next.view}')"><span><span class="vp-pager-label">${pager.next.label}</span><span class="vp-pager-title">${pager.next.title}</span></span><span class="vp-pager-arrow">←</span></button>` : ""}
         </div>
       `;
 
@@ -3588,9 +3731,8 @@
 
       const chChips = APP_DATA.chapters.map(ch => {
         const cnt = countBy(q => q.ch === ch.num);
-        const arrow = ch.num === 1 ? "CH 1 — INTRO" : (ch.num === 3 ? "CH 3 — PROCESSES" : "CH 5 — CPU SCHEDULING");
-        const tag = ch.num === 5 ? " (STUDY)" : "";
-        return `<button class="filter-chip ${f.ch === String(ch.num) ? "active" : ""}" onclick="setBankFilter('ch','${ch.num}')">${escapeHtml(arrow + tag)} (${cnt})</button>`;
+        const label = ch.num === 1 ? "الشابتر الأول" : (ch.num === 3 ? "الشابتر الثالث" : "الشابتر الخامس • دراسة");
+        return `<button class="filter-chip ${f.ch === String(ch.num) ? "active" : ""}" onclick="setBankFilter('ch','${ch.num}')">${escapeHtml(label)} (${cnt})</button>`;
       }).join("\n                ");
 
       const groupsHtml = APP_DATA.exams.map(ex => {
@@ -3646,19 +3788,35 @@
             </div>
 
             <div class="filter-panel">
-              <div class="filter-row">
-                <button class="filter-chip ${f.ch === "ALL" ? "active" : ""}" onclick="setBankFilter('ch','ALL')">ALL CHAPTERS (${total})</button>
-                ${chChips}
-                <button class="filter-chip ${f.type === "ALL" ? "active" : ""}" onclick="setBankFilter('type','ALL')">ALL TYPES</button>
-                <button class="filter-chip ${f.type === "MCQ" ? "active" : ""}" onclick="setBankFilter('type','MCQ')">MCQ (${totalMcq})</button>
-                <button class="filter-chip ${f.type === "TF" ? "active" : ""}" onclick="setBankFilter('type','TF')">TRUE / FALSE (${totalTf})</button>
-                <button class="filter-chip ${f.diff === "ALL" ? "active" : ""}" onclick="setBankFilter('diff','ALL')">ALL LEVELS</button>
-                <button class="filter-chip ${f.diff === "Easy" ? "active" : ""}" onclick="setBankFilter('diff','Easy')">EASY (${totalEasy})</button>
-                <button class="filter-chip ${f.diff === "Medium" ? "active" : ""}" onclick="setBankFilter('diff','Medium')">MEDIUM (${totalMedium})</button>
-                <button class="filter-chip ${f.diff === "Hard" ? "active" : ""}" onclick="setBankFilter('diff','Hard')">★ HARD (${totalHard})</button>
+              <div class="filter-groups">
+                <section class="filter-group" aria-label="فلترة حسب الشابتر">
+                  <span class="filter-group-title">1 • CHAPTER</span>
+                  <div class="filter-group-options">
+                    <button class="filter-chip ${f.ch === "ALL" ? "active" : ""}" onclick="setBankFilter('ch','ALL')">كل الشباتر (${total})</button>
+                    ${chChips}
+                  </div>
+                </section>
+                <section class="filter-group" aria-label="فلترة حسب نوع السؤال">
+                  <span class="filter-group-title">2 • QUESTION TYPE</span>
+                  <div class="filter-group-options">
+                    <button class="filter-chip ${f.type === "ALL" ? "active" : ""}" onclick="setBankFilter('type','ALL')">كل الأنواع</button>
+                    <button class="filter-chip ${f.type === "MCQ" ? "active" : ""}" onclick="setBankFilter('type','MCQ')">اختيار من متعدد (${totalMcq})</button>
+                    <button class="filter-chip ${f.type === "TF" ? "active" : ""}" onclick="setBankFilter('type','TF')">صح / غلط (${totalTf})</button>
+                  </div>
+                </section>
+                <section class="filter-group" aria-label="فلترة حسب مستوى الصعوبة">
+                  <span class="filter-group-title">3 • DIFFICULTY</span>
+                  <div class="filter-group-options">
+                    <button class="filter-chip ${f.diff === "ALL" ? "active" : ""}" onclick="setBankFilter('diff','ALL')">كل المستويات</button>
+                    <button class="filter-chip ${f.diff === "Easy" ? "active" : ""}" onclick="setBankFilter('diff','Easy')">سهل (${totalEasy})</button>
+                    <button class="filter-chip ${f.diff === "Medium" ? "active" : ""}" onclick="setBankFilter('diff','Medium')">متوسط (${totalMedium})</button>
+                    <button class="filter-chip ${f.diff === "Hard" ? "active" : ""}" onclick="setBankFilter('diff','Hard')">★ صعب (${totalHard})</button>
+                  </div>
+                </section>
               </div>
-              <input type="search" class="search-input" id="bank-search-input" value="${escapeHtml(f.query)}" oninput="setBankSearch(this.value)" placeholder="ابحث بأي كلمة إنجليزي أو عربي أو رقم سؤال (مثلاً: DMA, PCB, S3-15, S5-28, SRTF, MLFQ, 1.187)..." />
-              <div class="font-meta" style="margin-top:8px;font-size:0.8rem;color:var(--ink-72);">SHOWING ${filteredQs.length} OF ${total} QUESTIONS • ${officialTotal} OFFICIAL (CH 1 + CH 3) • ${studyTotal} CH 5 STUDY QUESTIONS</div>
+              <label class="filter-group-title" for="bank-search-input">4 • ابحث في كل الأسئلة</label>
+              <input type="search" class="search-input" id="bank-search-input" dir="auto" value="${escapeHtml(f.query)}" oninput="setBankSearch(this.value)" placeholder="اكتب كلمة، مصطلح، رقم سؤال أو سلايد…" />
+              <div class="filter-summary font-meta">النتائج: ${filteredQs.length} من ${total} سؤال • ${officialTotal} رسمي • ${studyTotal} دراسة</div>
             </div>
 
             ${groupsHtml || `<div class="q-card"><p>لا توجد أسئلة مطابقة للفلتر الحالي. اضغط ALL CHAPTERS / ALL TYPES / ALL LEVELS لعرض كل الـ ${total} سؤال.</p></div>`}
